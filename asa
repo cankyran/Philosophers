@@ -1,0 +1,45 @@
+                                               YAPILARIN (STRUCTURES) HARİTASI
+
+        ; Bu dosya, simülasyonun yapısal verilerini tanımlar. Her filozofun durumu, simülasyonun genel durumu ve kullanıcı tarafından verilen
+        ; argümanlar bu yapılar içinde tutulur.Bu yapılar, simülasyonun işleyişini ve filozofların durumunu yönetmek için kullanılır.
+ 
+
+        t_data                            ← SIMÜLASYONUN GENEL DURUMU (Bütün filozoflar için ortak veri yapısı)
+        │
+        │
+        ├── args (t_args)                    ← SİMULASYONUN KULLANICI TARAFINDAN VERİLEN ARGÜMANLARI
+        │  │   
+        │  ├── number_of_philosophers (int)   ← filozof sayısı
+        │  ├── time_to_die            (long)  ← bir filozofun ölme süresi
+        │  ├── time_to_eat            (long)  ← bir filozofun yeme süresi
+        │  ├── time_to_sleep          (long)  ← bir filozofun uyuma süresi
+        │  ├── must_eat_count         (int)   ← her filozofun yemesi gereken yemek sayısı
+        │  └── must_eat_enabled       (bool)  ← her filozofun yemesi gereken yemek sayısı var mı? Yani argc == 6 mı? (0 veya 1)
+        │
+        │
+        ├── philos (t_philo[])            ← FİLOZOFLARIN PROGRAM İÇİNDEKİ GÜNCEL DURUMU
+        │   │
+        │   ├── id             (int)          ← filozofun kimliği
+        │   ├── args           (t_args*)      ← args üst yapısına işaret ediyor. Kullanıcı tarafından verilen argümanlara erişim sağlar.
+        │   ├── data           (t_data*)      ← t_data üst yapısına işaret ediyor. Simülasyonun genel durumuna erişim sağlar.
+        │   ├── left_fork      (mutex*)       ← sol çatalın mutexi
+        │   ├── right_fork     (mutex*)       ← sağ çatalın mutexi
+        │   ├── last_meal_time (long)         ← son yeme zamanı
+        │   └── eat_count      (int)          ← kaç kez yediği sayısı
+        │
+        ├── forks       (mutex[])         → her çatal bir mutex
+        ├── threads     (pthread_t[])     → her filozof için thread
+        ├── print_lock  (mutex)           → printfleri sıraya koymak için
+        ├── done_mutex  (mutex)           → `done_eating` sayacı için
+        ├── done_eating (int)             → kaç filozof yeterince yedi
+        └── start_time  (long)            → simülasyonun başlama zamanı
+
+
+
+
+
+
+
+
+
+
